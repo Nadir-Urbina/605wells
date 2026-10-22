@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { sendKingdomBuilderWelcomeEmail, sendOneTimeDonorThankYou, sendEventRegistrationConfirmation, sendOnlineEventRegistrationConfirmation } from '@/lib/resend';
+import { isGatekeepersOnlineEvent, sendGatekeepersOnlineAccessEmail, markGatekeepersEmailSent } from '@/lib/gatekeepers-email';
 import { createEventRegistration, type SanityEventRegistration, type SanityLivestreamAccess, client, writeClient, eventQueries } from '@/lib/sanity';
 import crypto from 'crypto';
 import { KINGDOM_BUILDERS_MONTHLY_DESCRIPTION } from '@/lib/kingdom-builders';
@@ -684,6 +685,18 @@ async function handleEventRegistrationSuccess(paymentIntent: Stripe.PaymentInten
 
           await writeClient.create(livestreamAccess);
           console.log('✅ Livestream access token created for online registration');
+
+          // Gatekeepers streams on Vimeo: send its access email (link + password)
+          // instead of the generic confirmation that points at the site's player.
+          if (isGatekeepersOnlineEvent(metadata.eventId)) {
+            await sendGatekeepersOnlineAccessEmail({
+              email: attendeeEmail,
+              firstName: metadata.attendeeFirstName || attendeeName.split(' ')[0] || '',
+            });
+            await markGatekeepersEmailSent(savedRegistration._id);
+            console.log('✅ Gatekeepers online access email sent to:', attendeeEmail);
+            return;
+          }
 
           // Send online-specific confirmation email
           await sendOnlineEventRegistrationConfirmation({

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { client, eventQueries, createEventRegistration, type SanityEvent, type SanityEventRegistration, type EventSession } from '@/lib/sanity';
 import { sendOnlineEventRegistrationConfirmation } from '@/lib/resend';
 import { validatePromoCode, applyPromoDiscount } from '@/lib/promo-codes';
+import { isGatekeepersOnlineEvent, sendGatekeepersOnlineAccessEmail, markGatekeepersEmailSent } from '@/lib/gatekeepers-email';
 import crypto from 'crypto';
 
 export async function POST(request: NextRequest) {
@@ -212,27 +213,33 @@ export async function POST(request: NextRequest) {
     const savedLivestreamAccess = await client.create(livestreamAccess);
     console.log('✅ Livestream access token created:', savedLivestreamAccess._id);
 
-    // Send confirmation email with livestream access
+    // Send confirmation email with livestream access. Gatekeepers streams on
+    // Vimeo, so it gets its own access email (link + password) instead.
     try {
-      await sendOnlineEventRegistrationConfirmation({
-        email: attendeeInfo.email,
-        firstName: attendeeInfo.firstName,
-        lastName: attendeeInfo.lastName,
-        eventTitle: event.title,
-        eventDate,
-        eventTime,
-        eventSchedule: formattedEventSchedule,
-        eventLocation: event.location?.name,
-        eventAddress: event.location?.address,
-        registrationInstructions: event.registrationInstructions,
-        accessToken,
-        livestreamUrl: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.eastgatejax.com'}/livestream/${event.slug.current}?token=${accessToken}`,
-        finalPrice,
-        originalPrice,
-        discountApplied: Boolean(promoCodeApplied),
-        promoCode: promoCodeApplied,
-        promoCodeDiscount,
-      });
+      if (isGatekeepersOnlineEvent(event.slug.current)) {
+        await sendGatekeepersOnlineAccessEmail({ email: attendeeInfo.email, firstName: attendeeInfo.firstName });
+        await markGatekeepersEmailSent(savedRegistration._id);
+      } else {
+        await sendOnlineEventRegistrationConfirmation({
+          email: attendeeInfo.email,
+          firstName: attendeeInfo.firstName,
+          lastName: attendeeInfo.lastName,
+          eventTitle: event.title,
+          eventDate,
+          eventTime,
+          eventSchedule: formattedEventSchedule,
+          eventLocation: event.location?.name,
+          eventAddress: event.location?.address,
+          registrationInstructions: event.registrationInstructions,
+          accessToken,
+          livestreamUrl: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.eastgatejax.com'}/livestream/${event.slug.current}?token=${accessToken}`,
+          finalPrice,
+          originalPrice,
+          discountApplied: Boolean(promoCodeApplied),
+          promoCode: promoCodeApplied,
+          promoCodeDiscount,
+        });
+      }
       
       console.log('✅ Online event registration confirmation email sent to:', attendeeInfo.email);
     } catch (emailError) {
