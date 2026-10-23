@@ -634,7 +634,9 @@ export default function HybridEventRegistrationForm({
                     <div className="space-y-4">
                       {inPersonAvailability.isFull && (
                         <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 text-sm text-orange-800">
-                          In-person seating is full. Online livestream registration is still open.
+                          {inPersonAvailability.hasStarted
+                            ? 'The event is underway, so in-person registration is closed. Online livestream registration is still open.'
+                            : 'In-person seating is full. Online livestream registration is still open.'}
                         </div>
                       )}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -668,7 +670,7 @@ export default function HybridEventRegistrationForm({
                             • Refreshments included
                             {inPersonAvailability.isFull ? (
                               <span className="block text-red-600 font-medium mt-1">
-                                In-person is full
+                                {inPersonAvailability.hasStarted ? 'In-person is closed' : 'In-person is full'}
                               </span>
                             ) : inPersonAvailability.remaining !== null && inPersonAvailability.remaining <= 20 ? (
                               <span className="block text-orange-600 font-medium mt-1">

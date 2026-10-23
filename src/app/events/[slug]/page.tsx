@@ -12,7 +12,7 @@ import HybridEventRegistrationForm from '@/components/HybridEventRegistrationFor
 import KingdomBuilderForm from '@/components/KingdomBuilderForm';
 import VideoEmbed from '@/components/VideoEmbed';
 import { client, eventQueries, urlFor, type SanityEvent, type EventSession } from '@/lib/sanity';
-import { getInPersonAvailability } from '@/lib/hybrid-capacity';
+import { getInPersonAvailability, getEventEnd } from '@/lib/hybrid-capacity';
 import { PortableText } from '@portabletext/react';
 
 export default function EventDetailPage() {
@@ -145,6 +145,13 @@ export default function EventDetailPage() {
       if (new Date() > deadline) return false;
     }
     
+    // Hybrid events keep selling online access until the last session ends
+    // (in-person closes at the start; see getInPersonAvailability).
+    if (event.registrationType === 'hybrid') {
+      const eventEnd = getEventEnd(event);
+      return !eventEnd || new Date() <= eventEnd;
+    }
+
     // Check if event has passed (simplified check)
     if (event.eventSchedule && event.eventSchedule.length > 0) {
       const firstSession = event.eventSchedule[0];
