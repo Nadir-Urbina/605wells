@@ -4,6 +4,10 @@ import dynamic from 'next/dynamic'
 import { defineConfig, defineField, defineType } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { visionTool } from '@sanity/vision'
+// Store types are defined once in sanity/schemaTypes and shared with this studio
+import productSchema from '../../../../sanity/schemaTypes/product'
+import storeOrderSchema from '../../../../sanity/schemaTypes/storeOrder'
+import storeSettingsSchema from '../../../../sanity/schemaTypes/storeSettings'
 
 const NextStudio = dynamic(
   () => import('next-sanity/studio').then((mod) => mod.NextStudio),
@@ -1536,7 +1540,7 @@ const config = defineConfig({
   plugins: [structureTool(), visionTool()],
 
   schema: {
-    types: [eventSchema, pastEventSchema, livestreamAccessSchema, eventRegistrationSchema, promoCodeSchema, ministryCategorySchema, volunteerSchema, ministrySessionRequestSchema, ministryTypeSchema, teamMemberSchema],
+    types: [eventSchema, pastEventSchema, livestreamAccessSchema, eventRegistrationSchema, promoCodeSchema, ministryCategorySchema, volunteerSchema, ministrySessionRequestSchema, ministryTypeSchema, teamMemberSchema, productSchema, storeOrderSchema, storeSettingsSchema],
   },
 })
 

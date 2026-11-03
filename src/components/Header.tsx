@@ -54,6 +54,7 @@ export default function Header(_props: HeaderProps) {
     { name: 'About', id: 'about' },
     { name: 'Events', id: 'events' },
     { name: 'Past Events', id: 'past-events' },
+    { name: 'Store', id: 'store' },
     { name: 'Calendar', id: 'calendar' },
     { name: 'News', id: 'news' },
     { name: 'Contact', id: 'contact' },

@@ -8,5 +8,8 @@ import ministryType from './ministryType'
 import teamMember from './teamMember'
 import consentForm from './consentForm'
 import promoCode from './promoCode'
+import product from './product'
+import storeOrder from './storeOrder'
+import storeSettings from './storeSettings'
 
-export const schemaTypes = [event, eventRegistration, livestreamAccess, pastEvent, ministryCategory, volunteer, ministryType, teamMember, consentForm, promoCode]
+export const schemaTypes = [event, eventRegistration, livestreamAccess, pastEvent, ministryCategory, volunteer, ministryType, teamMember, consentForm, promoCode, product, storeOrder, storeSettings]

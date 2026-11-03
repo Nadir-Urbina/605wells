@@ -5,6 +5,7 @@ import { isGatekeepersOnlineEvent, sendGatekeepersOnlineAccessEmail, markGatekee
 import { createEventRegistration, type SanityEventRegistration, type SanityLivestreamAccess, client, writeClient, eventQueries } from '@/lib/sanity';
 import crypto from 'crypto';
 import { KINGDOM_BUILDERS_MONTHLY_DESCRIPTION } from '@/lib/kingdom-builders';
+import { markStoreOrderPaid } from '@/lib/store-orders';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2024-06-20' as Stripe.LatestApiVersion,
@@ -61,9 +62,16 @@ export async function POST(request: NextRequest) {
         await handleOneTimePaymentSucceeded(event.data.object as Stripe.PaymentIntent);
         break;
 
-      case 'checkout.session.completed':
-        await handleCheckoutSessionCompleted(event.data.object as Stripe.Checkout.Session);
+      case 'checkout.session.completed': {
+        const session = event.data.object as Stripe.Checkout.Session;
+        // Store orders let errors through so Stripe retries the webhook
+        if (session.metadata?.type === 'store_order') {
+          await markStoreOrderPaid(session);
+        } else {
+          await handleCheckoutSessionCompleted(session);
+        }
         break;
+      }
 
       default:
         console.log(`Unhandled event type: ${event.type}`);
@@ -198,6 +206,12 @@ async function handleOneTimePaymentSucceeded(paymentIntent: Stripe.PaymentIntent
     const paymentIntentWithInvoice = paymentIntent as Stripe.PaymentIntent & { invoice?: string | Stripe.Invoice };
     if (paymentIntentWithInvoice.invoice) {
       console.log('Payment intent is part of a subscription invoice, skipping one-time donor email');
+      return;
+    }
+
+    // Store orders are handled by checkout.session.completed; without this
+    // they would fall through to the donation thank-you below
+    if (paymentIntent.metadata.type === 'store_order') {
       return;
     }
 
