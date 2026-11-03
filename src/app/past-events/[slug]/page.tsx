@@ -106,6 +106,30 @@ export default async function PastEventDetailPage({ params }: Props) {
               )}
             </div>
 
+            {/* Sessions */}
+            {event.sessions && event.sessions.length > 1 && (
+              <div className="mb-8">
+                <h2 className="text-xl font-bold text-gray-900 mb-3">
+                  {event.sessions.length} Sessions Included
+                </h2>
+                <ol className="divide-y divide-gray-200 border border-gray-200 rounded-lg">
+                  {event.sessions.map((session, index) => (
+                    <li key={session._key} className="flex items-start gap-4 p-4">
+                      <span className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-semibold flex items-center justify-center text-sm">
+                        {index + 1}
+                      </span>
+                      <div>
+                        <p className="font-semibold text-gray-900">{session.title}</p>
+                        <p className="text-sm text-gray-600">
+                          {[session.speaker, session.duration].filter(Boolean).join(' • ')}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
             {/* Speakers */}
             {event.speakers && event.speakers.length > 0 && (
               <div className="mb-8 p-6 bg-purple-50 rounded-lg">
@@ -161,7 +185,11 @@ export default async function PastEventDetailPage({ params }: Props) {
                     <svg className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                    <span>Full event recording</span>
+                    <span>
+                      {event.sessions && event.sessions.length > 1
+                        ? `All ${event.sessions.length} session recordings`
+                        : 'Full event recording'}
+                    </span>
                   </li>
                   <li className="text-gray-700 flex items-start">
                     <svg className="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">

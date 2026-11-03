@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { client, writeClient } from '@/lib/sanity'
+import { client, writeClient, type PastEventSession } from '@/lib/sanity'
+import { videoPlayerUrl } from '@/lib/vimeo'
 
 export async function POST(request: NextRequest) {
   try {
@@ -33,6 +34,7 @@ export async function POST(request: NextRequest) {
           title,
           slug,
           vimeoEmbedCode,
+          sessions[]{ _key, title, speaker, duration, video },
           eventDate,
           duration,
           speakers,
@@ -63,6 +65,19 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Single-video events predate sessions; treat them as one session
+    const pastEvent = accessData.pastEvent
+    const sourceSessions: PastEventSession[] = pastEvent.sessions?.length
+      ? pastEvent.sessions
+      : [{ _key: 'main', title: pastEvent.title, duration: pastEvent.duration, video: pastEvent.vimeoEmbedCode }]
+    const sessions = sourceSessions.map((session) => ({
+      key: session._key,
+      title: session.title,
+      speaker: session.speaker,
+      duration: session.duration,
+      playerUrl: videoPlayerUrl(session.video),
+    }))
+
     // Check if this is first access
     const isFirstAccess = !accessData.lastAccessed
 
@@ -84,7 +99,7 @@ export async function POST(request: NextRequest) {
       pastEvent: {
         title: accessData.pastEvent.title,
         slug: accessData.pastEvent.slug.current,
-        vimeoEmbedCode: accessData.pastEvent.vimeoEmbedCode,
+        sessions,
         eventDate: accessData.pastEvent.eventDate,
         duration: accessData.pastEvent.duration,
         speakers: accessData.pastEvent.speakers,

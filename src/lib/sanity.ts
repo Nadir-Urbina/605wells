@@ -176,7 +176,8 @@ export const pastEventQueries = {
     publishedAt
   }`,
 
-  // Get single past event by slug (full details including embed code)
+  // Get single past event by slug. Public: this feeds the purchase page, so it
+  // must never include video links (sessions are listed without them).
   pastEventBySlug: `*[_type == "pastEvent" && slug.current == $slug && isActive == true][0] {
     _id,
     title,
@@ -186,7 +187,7 @@ export const pastEventQueries = {
     thumbnail,
     eventDate,
     duration,
-    vimeoEmbedCode,
+    "sessions": sessions[]{ _key, title, speaker, duration },
     price,
     category,
     speakers,
@@ -326,6 +327,15 @@ export interface SanityEventRegistration {
 }
 
 // Past Event interfaces
+export interface PastEventSession {
+  _key: string
+  title: string
+  speaker?: string
+  duration?: string
+  // Vimeo link or embed code; only present on server-side reads
+  video?: string
+}
+
 export interface SanityPastEvent {
   _id: string
   title: string
@@ -350,7 +360,9 @@ export interface SanityPastEvent {
   }>
   eventDate: string
   duration?: string
-  vimeoEmbedCode: string
+  // Only present on server-side reads; the public query leaves it out
+  vimeoEmbedCode?: string
+  sessions?: PastEventSession[]
   price: number
   category: string
   speakers?: string[]

@@ -5,6 +5,14 @@ import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import KingdomBuilderForm from '@/components/KingdomBuilderForm'
 
+interface WatchSession {
+  key: string
+  title: string
+  speaker?: string
+  duration?: string
+  playerUrl: string | null
+}
+
 interface AttendeeInfo {
   attendeeName: string
   attendeeEmail: string
@@ -12,7 +20,7 @@ interface AttendeeInfo {
   pastEvent: {
     title: string
     slug: string
-    vimeoEmbedCode: string
+    sessions: WatchSession[]
     eventDate: string
     duration?: string
     speakers?: string[]
@@ -33,6 +41,7 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
   const [error, setError] = useState<string | null>(null)
   const [isKingdomBuilderFormOpen, setIsKingdomBuilderFormOpen] = useState(false)
   const [isCtaDismissed, setIsCtaDismissed] = useState(false)
+  const [currentSessionIndex, setCurrentSessionIndex] = useState(0)
 
   const validateAccess = async () => {
     try {
@@ -133,6 +142,14 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
   }
 
   // Success state - show video player
+  const sessions = attendeeInfo.pastEvent.sessions
+  const currentSession = sessions[currentSessionIndex]
+
+  const selectSession = (index: number) => {
+    setCurrentSessionIndex(index)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const eventDate = new Date(attendeeInfo.pastEvent.eventDate).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
@@ -223,17 +240,25 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
         )}
 
         {/* Video Player */}
+        {sessions.length > 1 && currentSession && (
+          <div className="mb-3">
+            <p className="text-xs sm:text-sm text-gray-500">
+              Session {currentSessionIndex + 1} of {sessions.length}
+            </p>
+            <h2 className="text-lg sm:text-xl font-bold text-gray-900">{currentSession.title}</h2>
+          </div>
+        )}
         <div className="bg-black rounded-lg overflow-hidden shadow-lg">
-          {attendeeInfo.pastEvent.vimeoEmbedCode ? (
+          {currentSession?.playerUrl ? (
             <div className="relative aspect-video w-full">
-              <div
-                className="absolute inset-0"
-                dangerouslySetInnerHTML={{
-                  __html: attendeeInfo.pastEvent.vimeoEmbedCode
-                    .replace(/width="[^"]*"/gi, 'width="100%"')
-                    .replace(/height="[^"]*"/gi, 'height="100%"')
-                    .replace(/<iframe/gi, '<iframe style="position:absolute;top:0;left:0;width:100%;height:100%"'),
-                }}
+              <iframe
+                key={currentSession.key}
+                src={currentSession.playerUrl}
+                title={currentSession.title}
+                className="absolute inset-0 w-full h-full"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
               />
             </div>
           ) : (
@@ -248,6 +273,51 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
             </div>
           )}
         </div>
+
+        {/* Session List */}
+        {sessions.length > 1 && (
+          <div className="bg-white rounded-lg shadow-sm mt-4 sm:mt-6">
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 px-4 sm:px-6 pt-4 sm:pt-6 pb-2">
+              All Sessions
+            </h3>
+            <ol className="divide-y divide-gray-100">
+              {sessions.map((session, index) => {
+                const isCurrent = index === currentSessionIndex
+                return (
+                  <li key={session.key}>
+                    <button
+                      onClick={() => selectSession(index)}
+                      className={`w-full text-left flex items-center gap-4 px-4 sm:px-6 py-3 sm:py-4 transition-colors ${
+                        isCurrent ? 'bg-purple-50' : 'hover:bg-gray-50'
+                      }`}
+                    >
+                      <span
+                        className={`flex-shrink-0 w-8 h-8 rounded-full font-semibold flex items-center justify-center text-sm ${
+                          isCurrent ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-700'
+                        }`}
+                      >
+                        {index + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className={`block font-semibold ${isCurrent ? 'text-purple-900' : 'text-gray-900'}`}>
+                          {session.title}
+                        </span>
+                        {(session.speaker || session.duration) && (
+                          <span className="block text-xs sm:text-sm text-gray-600">
+                            {[session.speaker, session.duration].filter(Boolean).join(' • ')}
+                          </span>
+                        )}
+                      </span>
+                      {isCurrent && (
+                        <span className="ml-auto text-xs font-semibold text-purple-700 flex-shrink-0">Now playing</span>
+                      )}
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+        )}
       </div>
 
       {/* Kingdom Builder Form Modal */}

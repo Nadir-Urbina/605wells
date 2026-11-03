@@ -81,12 +81,44 @@ export default defineType({
       placeholder: '2h 30m',
     }),
     defineField({
+      name: 'sessions',
+      title: 'Sessions',
+      type: 'array',
+      description:
+        'For events recorded as several videos (e.g. a conference). Add one per recording, in the order viewers should watch them. One purchase unlocks every session. Leave empty to use the single Vimeo Embed Code below.',
+      of: [
+        {
+          type: 'object',
+          name: 'session',
+          fields: [
+            {name: 'title', title: 'Session Title', type: 'string', validation: (Rule) => Rule.required()},
+            {name: 'speaker', title: 'Speaker', type: 'string'},
+            {name: 'duration', title: 'Duration', type: 'string', placeholder: '1h 45m'},
+            {
+              name: 'video',
+              title: 'Vimeo Link or Embed Code',
+              type: 'text',
+              rows: 3,
+              description:
+                'Paste the video link from Vimeo (e.g. https://vimeo.com/123456789/abc123) or the full embed code.',
+              validation: (Rule) => Rule.required(),
+            },
+          ],
+          preview: {select: {title: 'title', subtitle: 'speaker'}},
+        },
+      ],
+    }),
+    defineField({
       name: 'vimeoEmbedCode',
-      title: 'Vimeo Embed Code',
+      title: 'Vimeo Embed Code (single video)',
       type: 'text',
       rows: 4,
-      validation: (Rule) => Rule.required(),
-      description: 'Full embed code from Vimeo (or other video platform)',
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          const sessions = context.document?.sessions as unknown[] | undefined
+          return value || sessions?.length ? true : 'Add at least one session, or paste a single embed code here'
+        }),
+      description: 'Full embed code from Vimeo (or other video platform). Not needed when Sessions are filled in.',
     }),
     defineField({
       name: 'price',
