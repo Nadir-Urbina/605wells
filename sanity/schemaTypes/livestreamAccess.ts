@@ -114,6 +114,13 @@ export default defineType({
       initialValue: 0,
       description: 'Number of times this token has been used',
     }),
+    defineField({
+      name: 'accessEmailSentAt',
+      title: 'Access Email Sent At',
+      type: 'datetime',
+      readOnly: true,
+      description: 'When the admin Past Events page emailed this person their watch link',
+    }),
   ],
   preview: {
     select: {

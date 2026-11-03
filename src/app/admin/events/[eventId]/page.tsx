@@ -562,6 +562,13 @@ function EventRegistrationsContent() {
             Generate unique access tokens for all attendees to watch the past event recording.
             After generating tokens, you can export the data with access links to send via Power Automate.
           </p>
+          <p className="text-sm text-gray-600 mb-4">
+            To give paid registrants access and email them their links in one step, use{' '}
+            <Link href="/admin/past-events" className="text-orange-600 hover:text-orange-700 font-medium underline">
+              Past Events
+            </Link>
+            .
+          </p>
 
           <div className="flex flex-wrap items-end gap-4">
             <div className="flex-1 min-w-[300px]">

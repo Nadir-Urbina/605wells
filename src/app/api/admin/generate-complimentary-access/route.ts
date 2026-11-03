@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { writeClient, client } from '@/lib/sanity'
 import { sendPastEventAccessConfirmation } from '@/lib/resend'
+import { isAdminAuthenticated } from '@/lib/auth'
 
 /**
  * Admin endpoint to generate complimentary access tokens for in-person attendees
@@ -9,11 +10,9 @@ import { sendPastEventAccessConfirmation } from '@/lib/resend'
  */
 export async function POST(request: NextRequest) {
   try {
-    // TODO: Add admin authentication check here
-    // const isAdmin = await verifyAdminAuth(request)
-    // if (!isAdmin) {
-    //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    // }
+    if (!(await isAdminAuthenticated(request))) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
 
     const body = await request.json()
     const { pastEventSlug, originalEventId, originalEventSlug, sendEmails = true } = body

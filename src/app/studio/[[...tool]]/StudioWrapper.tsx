@@ -361,6 +361,13 @@ const livestreamAccessSchema = defineType({
       type: 'number',
       initialValue: 0,
     }),
+    defineField({
+      name: 'accessEmailSentAt',
+      title: 'Access Email Sent At',
+      type: 'datetime',
+      readOnly: true,
+      description: 'When the admin Past Events page emailed this person their watch link',
+    }),
   ],
 })
 
