@@ -42,6 +42,7 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
   const [isKingdomBuilderFormOpen, setIsKingdomBuilderFormOpen] = useState(false)
   const [isCtaDismissed, setIsCtaDismissed] = useState(false)
   const [currentSessionIndex, setCurrentSessionIndex] = useState(0)
+  const [isWelcomeVisible, setIsWelcomeVisible] = useState(true)
 
   const validateAccess = async () => {
     try {
@@ -85,6 +86,13 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
     validateAccess()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, resolvedParams.slug])
+
+  // The first-visit welcome banner hides itself after a few seconds
+  useEffect(() => {
+    if (!attendeeInfo?.accessInfo.firstAccess) return
+    const timer = setTimeout(() => setIsWelcomeVisible(false), 8000)
+    return () => clearTimeout(timer)
+  }, [attendeeInfo])
 
   // Loading state
   if (isValidating) {
@@ -175,7 +183,7 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         {/* Welcome Banner */}
-        {attendeeInfo.accessInfo.firstAccess && (
+        {attendeeInfo.accessInfo.firstAccess && isWelcomeVisible && (
           <div className="bg-green-50 border border-green-200 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
             <div className="flex items-start">
               <svg className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 mr-2 sm:mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
