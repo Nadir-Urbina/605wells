@@ -82,13 +82,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create Stripe Payment Intent
+    // Create Stripe Payment Intent. The description is what finance sees in the
+    // Stripe dashboard and exports, so it names the event and attendance type.
+    const attendanceLabel = attendanceType === 'in-person' ? 'In-Person' : 'Online';
     const paymentIntent = await stripe.paymentIntents.create({
       amount: amountInCents,
       currency: 'usd',
+      description: `Event Registration - ${event.title} (${attendanceLabel})`,
+      receipt_email: attendeeInfo.email,
       metadata: {
         type: 'event_registration',
         eventId,
+        eventTitle: event.title,
         attendeeFirstName: attendeeInfo.firstName,
         attendeeLastName: attendeeInfo.lastName,
         attendeeEmail: attendeeInfo.email,
