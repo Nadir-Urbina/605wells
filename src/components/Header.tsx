@@ -1,20 +1,55 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { track } from '@vercel/analytics';
+import { CASH_APP_CASHTAG, CASH_APP_URL, TITHELY_GIVE_URL } from '@/lib/giving';
 
 interface HeaderProps {
-  /** @deprecated Giving now links out to Tithe.ly; kept so existing callers still compile. */
+  /** @deprecated Giving now links out to Tithe.ly and Cash App; kept so existing callers still compile. */
   onDonateClick?: () => void;
 }
 
-const GIVE_URL = 'https://give.tithe.ly/?formId=fc03799a-0541-44e4-91a9-d53c7f5fd9d3';
+const giveOptions = [
+  {
+    id: 'tithely',
+    label: 'Give Online',
+    detail: 'Card or bank account',
+    href: TITHELY_GIVE_URL,
+  },
+  {
+    id: 'cashapp',
+    label: 'Cash App',
+    detail: CASH_APP_CASHTAG,
+    href: CASH_APP_URL,
+  },
+] as const;
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function Header(_props: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isGiveMenuOpen, setIsGiveMenuOpen] = useState(false);
+  const giveMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close the desktop Give menu on outside click or Escape
+  useEffect(() => {
+    if (!isGiveMenuOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (giveMenuRef.current && !giveMenuRef.current.contains(event.target as Node)) {
+        setIsGiveMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsGiveMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isGiveMenuOpen]);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -44,9 +79,10 @@ export default function Header(_props: HeaderProps) {
     }
   };
 
-  const handleGiveClick = () => {
-    // Track give button click
-    track('Give Button Clicked', { location: 'header' });
+  const handleGiveOptionClick = (option: string, location: 'header' | 'mobile-menu') => {
+    // Track which way to give was chosen
+    track('Give Button Clicked', { location, option });
+    setIsGiveMenuOpen(false);
     setIsMobileMenuOpen(false);
   };
 
@@ -95,18 +131,60 @@ export default function Header(_props: HeaderProps) {
               </button>
             ))}
             
-            {/* Desktop Give Button */}
-            <motion.a
-              href={GIVE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleGiveClick}
-              className="bg-gradient-to-r from-purple-600 via-blue-600 to-purple-700 text-white font-bold py-3 px-6 rounded-lg hover:from-purple-700 hover:via-blue-700 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Give
-            </motion.a>
+            {/* Desktop Give Menu */}
+            <div className="relative" ref={giveMenuRef}>
+              <motion.button
+                type="button"
+                onClick={() => setIsGiveMenuOpen((open) => !open)}
+                aria-haspopup="menu"
+                aria-expanded={isGiveMenuOpen}
+                className="flex items-center gap-2 bg-gradient-to-r from-purple-600 via-blue-600 to-purple-700 text-white font-bold py-3 px-6 rounded-lg hover:from-purple-700 hover:via-blue-700 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Give
+                <svg
+                  className={`h-4 w-4 transition-transform duration-200 ${isGiveMenuOpen ? 'rotate-180' : ''}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </motion.button>
+
+              <AnimatePresence>
+                {isGiveMenuOpen && (
+                  <motion.div
+                    role="menu"
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute right-0 mt-3 w-64 rounded-lg border border-gray-700 bg-gray-900 shadow-xl overflow-hidden"
+                  >
+                    <p className="px-4 pt-3 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                      Ways to Give
+                    </p>
+                    {giveOptions.map((option) => (
+                      <a
+                        key={option.id}
+                        role="menuitem"
+                        href={option.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => handleGiveOptionClick(option.id, 'header')}
+                        className="block px-4 py-3 hover:bg-gray-800 transition-colors duration-200"
+                      >
+                        <span className="block font-semibold text-white">{option.label}</span>
+                        <span className="block text-sm text-gray-400">{option.detail}</span>
+                      </a>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -152,20 +230,33 @@ export default function Header(_props: HeaderProps) {
                 </motion.button>
               ))}
               
-              {/* Mobile Give Button */}
-              <motion.a
-                href={GIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleGiveClick}
-                className="block text-center w-full bg-gradient-to-r from-purple-600 via-blue-600 to-purple-700 text-white font-bold py-4 px-6 rounded-lg hover:from-purple-700 hover:via-blue-700 hover:to-purple-800 transition-all duration-300 shadow-lg mt-4"
+              {/* Mobile Ways to Give */}
+              <motion.div
+                className="pt-4"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: navItems.length * 0.1 }}
-                whileTap={{ scale: 0.95 }}
               >
-                Give
-              </motion.a>
+                <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  Ways to Give
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  {giveOptions.map((option) => (
+                    <motion.a
+                      key={option.id}
+                      href={option.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => handleGiveOptionClick(option.id, 'mobile-menu')}
+                      className="block text-center bg-gradient-to-r from-purple-600 via-blue-600 to-purple-700 text-white rounded-lg py-3 px-3 shadow-lg hover:from-purple-700 hover:via-blue-700 hover:to-purple-800 transition-all duration-300"
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <span className="block font-bold">{option.label}</span>
+                      <span className="block text-xs text-purple-100">{option.detail}</span>
+                    </motion.a>
+                  ))}
+                </div>
+              </motion.div>
             </div>
           </motion.div>
         )}

@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import StripePaymentForm from './StripePaymentForm';
+import { CASH_APP_CASHTAG, CASH_APP_URL } from '@/lib/giving';
 
 // Form validation schema
 const kingdomBuilderSchema = z.object({
@@ -323,6 +324,18 @@ export default function KingdomBuilderForm({ isOpen, onClose, onPaymentSuccess }
                       </div>
                       <p className="text-sm text-gray-500 mt-2">
                         Enter any amount you feel led to give (minimum $1)
+                      </p>
+                      <p className="text-sm text-gray-600 mt-3 p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        Prefer Cash App? Send your gift to{' '}
+                        <a
+                          href={CASH_APP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-green-700 underline hover:text-green-800"
+                        >
+                          {CASH_APP_CASHTAG}
+                        </a>
+                        .
                       </p>
                     </div>
                   )}
