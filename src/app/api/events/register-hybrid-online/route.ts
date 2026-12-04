@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { client, eventQueries, createEventRegistration, type SanityEvent, type SanityEventRegistration, type EventSession } from '@/lib/sanity';
+import { client, writeClient, eventQueries, type SanityEvent, type SanityEventRegistration, type EventSession } from '@/lib/sanity';
 import { sendOnlineEventRegistrationConfirmation } from '@/lib/resend';
 import { validatePromoCode, applyPromoDiscount } from '@/lib/promo-codes';
 import { isGatekeepersOnlineEvent, sendGatekeepersOnlineAccessEmail, markGatekeepersEmailSent } from '@/lib/gatekeepers-email';
@@ -148,11 +148,28 @@ export async function POST(request: NextRequest) {
       };
     });
 
+    // Someone who registers again (a retry after an error, or staff re-checking
+    // access) gets their existing link back instead of a duplicate registration.
+    // Read without the CDN so a registration made seconds ago is found.
+    const existingAccess: { accessToken: string; registrationId?: string } | null = await writeClient.fetch(
+      `*[_type == "livestreamAccess"
+        && event._ref == $eventId
+        && lower(attendeeEmail) == lower($email)
+        && isActive == true
+        && eventRegistration->status != "cancelled"][0] {
+        accessToken,
+        "registrationId": eventRegistration._ref
+      }`,
+      { eventId: event._id, email: attendeeInfo.email }
+    );
+
     // Generate unique access token for livestream
-    const accessToken = crypto.randomBytes(32).toString('hex');
+    const accessToken = existingAccess?.accessToken ?? crypto.randomBytes(32).toString('hex');
+    const registrationId = existingAccess?.registrationId ?? crypto.randomUUID();
 
     // Create registration record in Sanity
-    const registrationData: SanityEventRegistration = {
+    const registrationData: SanityEventRegistration & { _id: string } = {
+      _id: registrationId,
       _type: 'eventRegistration',
       event: {
         _type: 'reference',
@@ -188,30 +205,38 @@ export async function POST(request: NextRequest) {
       }],
     };
 
-    const savedRegistration = await createEventRegistration(registrationData);
-    console.log('✅ Online event registration saved to Sanity:', savedRegistration._id);
+    const savedRegistration = { _id: registrationId };
 
-    // Create livestream access token
-    const livestreamAccess = {
-      _type: 'livestreamAccess',
-      event: {
-        _type: 'reference',
-        _ref: event._id,
-      },
-      eventRegistration: {
-        _type: 'reference',
-        _ref: savedRegistration._id,
-      },
-      accessToken,
-      attendeeEmail: attendeeInfo.email,
-      attendeeName: `${attendeeInfo.firstName} ${attendeeInfo.lastName}`,
-      isActive: true,
-      createdAt: new Date().toISOString(),
-      accessCount: 0,
-    };
+    if (existingAccess) {
+      console.log('ℹ️ Already registered online, resending existing access:', registrationId);
+    } else {
+      const livestreamAccess = {
+        _type: 'livestreamAccess',
+        event: {
+          _type: 'reference',
+          _ref: event._id,
+        },
+        eventRegistration: {
+          _type: 'reference',
+          _ref: registrationId,
+        },
+        accessToken,
+        attendeeEmail: attendeeInfo.email,
+        attendeeName: `${attendeeInfo.firstName} ${attendeeInfo.lastName}`,
+        isActive: true,
+        createdAt: new Date().toISOString(),
+        accessCount: 0,
+      };
 
-    const savedLivestreamAccess = await client.create(livestreamAccess);
-    console.log('✅ Livestream access token created:', savedLivestreamAccess._id);
+      // Save the registration and its access record together, so a failure
+      // never leaves a confirmed registration without a livestream link.
+      await writeClient
+        .transaction()
+        .create(registrationData)
+        .create(livestreamAccess)
+        .commit();
+      console.log('✅ Online registration and livestream access saved to Sanity:', registrationId);
+    }
 
     // Send confirmation email with livestream access. Gatekeepers streams on
     // Vimeo, so it gets its own access email (link + password) instead.
