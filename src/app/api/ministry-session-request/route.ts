@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { client } from '@/lib/sanity';
+import { writeClient } from '@/lib/sanity';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -380,7 +380,7 @@ export async function POST(request: NextRequest) {
 
     // Save to Sanity CMS
     try {
-      const sessionRequest = await client.create({
+      const sessionRequest = await writeClient.create({
         _type: 'ministrySessionRequest',
         personalInfo: {
           fullName,
