@@ -97,6 +97,7 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {CHURCH.legalName}. All rights reserved.
           </p>
+          <p>Photography by East Gate and TEEOGRAPHY</p>
           <p>
             {CHURCH.street} / {CHURCH.city}, Florida
           </p>
