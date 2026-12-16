@@ -34,7 +34,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <Link href="/store" className="text-sm text-purple-700 hover:text-purple-900">
+      <Link href="/store" className="text-sm text-bronze hover:text-bronze">
         ← Back to Store
       </Link>
       <ProductView product={product} images={images} />

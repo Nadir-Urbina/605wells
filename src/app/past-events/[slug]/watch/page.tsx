@@ -99,7 +99,7 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-purple-600 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-ink mx-auto mb-4"></div>
           <p className="text-gray-600 text-lg">Validating your access...</p>
         </div>
       </div>
@@ -132,13 +132,13 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
             <div className="space-y-3">
               <Link
                 href="/past-events"
-                className="block w-full bg-purple-600 text-white py-2 px-4 rounded-md hover:bg-purple-700 transition-colors font-semibold"
+                className="block w-full bg-ink text-white py-2 px-4 rounded-md hover:bg-ink-soft transition-colors font-semibold"
               >
                 Browse Past Events
               </Link>
               <p className="text-sm text-gray-500">
                 Need help? Contact us at{' '}
-                <a href="mailto:info@eastgatejax.com" className="text-purple-600 hover:underline">
+                <a href="mailto:info@eastgatejax.com" className="text-bronze hover:underline">
                   info@eastgatejax.com
                 </a>
               </p>
@@ -170,7 +170,7 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
-            <Link href="/past-events" className="text-purple-600 hover:text-purple-700 font-semibold text-sm sm:text-base">
+            <Link href="/past-events" className="text-bronze hover:text-bronze font-semibold text-sm sm:text-base">
               ← Back to Past Events
             </Link>
             <div className="text-xs sm:text-sm text-gray-600">
@@ -221,7 +221,7 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
 
         {/* Kingdom Builder CTA - Dismissible */}
         {!isCtaDismissed && (
-          <div className="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6 relative">
+          <div className="bg-ink border border-line rounded-lg p-4 sm:p-6 mb-4 sm:mb-6 relative">
             <button
               onClick={() => setIsCtaDismissed(true)}
               className="absolute top-2 right-2 sm:top-3 sm:right-3 text-gray-400 hover:text-gray-600 transition-colors"
@@ -231,16 +231,16 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <h3 className="text-lg sm:text-xl font-bold text-purple-900 mb-3 sm:mb-4 pr-8">
+            <h3 className="text-lg sm:text-xl font-bold text-bronze mb-3 sm:mb-4 pr-8">
               Support our Mission
             </h3>
-            <p className="text-purple-700 text-sm sm:text-base mb-4 sm:mb-6">
+            <p className="text-bronze text-sm sm:text-base mb-4 sm:mb-6">
             Join the Foundational Builders partnering with us to establish East Gate Revival Hub as a regional Kingdom Hub. 
             Your monthly giving empowers our outreach efforts, expands our local impact, and helps us release transformational content.
             </p>
             <button
               onClick={() => setIsKingdomBuilderFormOpen(true)}
-              className="w-full sm:w-auto bg-gradient-to-r from-purple-600 via-blue-600 to-purple-700 text-white font-bold py-3 px-6 sm:px-8 rounded-lg hover:from-purple-700 hover:via-blue-700 hover:to-purple-800 transition-all duration-300 shadow-lg hover:shadow-xl text-sm sm:text-base"
+              className="w-full sm:w-auto bg-ink text-white font-bold py-3 px-6 sm:px-8 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl text-sm sm:text-base"
             >
               Become a Kingdom Builder
             </button>
@@ -296,18 +296,18 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
                     <button
                       onClick={() => selectSession(index)}
                       className={`w-full text-left flex items-center gap-4 px-4 sm:px-6 py-3 sm:py-4 transition-colors ${
-                        isCurrent ? 'bg-purple-50' : 'hover:bg-gray-50'
+                        isCurrent ? 'bg-sand' : 'hover:bg-gray-50'
                       }`}
                     >
                       <span
                         className={`flex-shrink-0 w-8 h-8 rounded-full font-semibold flex items-center justify-center text-sm ${
-                          isCurrent ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-700'
+                          isCurrent ? 'bg-ink text-white' : 'bg-gray-100 text-gray-700'
                         }`}
                       >
                         {index + 1}
                       </span>
                       <span className="min-w-0">
-                        <span className={`block font-semibold ${isCurrent ? 'text-purple-900' : 'text-gray-900'}`}>
+                        <span className={`block font-semibold ${isCurrent ? 'text-ink' : 'text-gray-900'}`}>
                           {session.title}
                         </span>
                         {(session.speaker || session.duration) && (
@@ -317,7 +317,7 @@ export default function WatchPastEventPage({ params }: { params: Promise<{ slug:
                         )}
                       </span>
                       {isCurrent && (
-                        <span className="ml-auto text-xs font-semibold text-purple-700 flex-shrink-0">Now playing</span>
+                        <span className="ml-auto text-xs font-semibold text-bronze flex-shrink-0">Now playing</span>
                       )}
                     </button>
                   </li>

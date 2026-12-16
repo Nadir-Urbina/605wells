@@ -210,7 +210,7 @@ export default function EventDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+      <div className="min-h-screen bg-cream">
         <Header onDonateClick={() => setIsDonateFormOpen(true)} />
         <div className="pt-20 pb-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -232,7 +232,7 @@ export default function EventDetailPage() {
 
   if (error || !event) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+      <div className="min-h-screen bg-cream">
         <Header onDonateClick={() => setIsDonateFormOpen(true)} />
         <div className="pt-20 pb-16 flex items-center justify-center">
           <div className="text-center">
@@ -242,7 +242,7 @@ export default function EventDetailPage() {
             </p>
             <Link
               href="/events"
-              className="bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300"
+              className="bg-ink text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300"
             >
               Back to Events
             </Link>
@@ -260,7 +260,7 @@ export default function EventDetailPage() {
     event.registrationType === 'hybrid' && getInPersonAvailability(event).isFull;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-cream">
       <Header onDonateClick={() => {}} />
       
       <div className="pt-20 pb-16">
@@ -303,7 +303,7 @@ export default function EventDetailPage() {
               {/* Category Badge */}
               {event.category && (
                 <div className="mb-4">
-                  <span className="inline-block bg-purple-600/90 text-white px-4 py-2 rounded-full text-sm font-semibold backdrop-blur-sm">
+                  <span className="inline-block bg-ink/90 text-white px-4 py-2 rounded-full text-sm font-semibold backdrop-blur-sm">
                     {getCategoryLabel(event.category)}
                   </span>
                 </div>
@@ -317,7 +317,7 @@ export default function EventDetailPage() {
               )}
 
               {/* Title */}
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 font-montserrat">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal text-white mb-6 font-heading">
                 {event.title}
               </h1>
 
@@ -361,7 +361,7 @@ export default function EventDetailPage() {
                       disabled={!isRegistrationAvailable(event)}
                       className={`inline-flex items-center font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 shadow-xl ${
                         isRegistrationAvailable(event)
-                          ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700'
+                          ? 'bg-ink text-white hover:bg-ink-soft'
                           : 'bg-gray-500 text-gray-300 cursor-not-allowed'
                       }`}
                     >
@@ -378,7 +378,7 @@ export default function EventDetailPage() {
                       disabled={!isRegistrationAvailable(event)}
                       className={`inline-flex items-center font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 shadow-xl ${
                         isRegistrationAvailable(event)
-                          ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700'
+                          ? 'bg-ink text-white hover:bg-ink-soft'
                           : 'bg-gray-500 text-gray-300 cursor-not-allowed'
                       }`}
                     >
@@ -395,7 +395,7 @@ export default function EventDetailPage() {
                       disabled={!isRegistrationAvailable(event)}
                       className={`inline-flex items-center font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 shadow-xl ${
                         isRegistrationAvailable(event)
-                          ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700'
+                          ? 'bg-ink text-white hover:bg-ink-soft'
                           : 'bg-gray-500 text-gray-300 cursor-not-allowed'
                       }`}
                     >
@@ -411,7 +411,7 @@ export default function EventDetailPage() {
                       href={event.registrationLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold py-4 px-8 rounded-lg text-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300 shadow-xl"
+                      className="inline-flex items-center bg-ink text-white font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 shadow-xl"
                     >
                       Register Now
                       <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -492,7 +492,7 @@ export default function EventDetailPage() {
                         </div>
                         <div className="ml-6 space-y-2">
                           {allSessions.map((session, index) => (
-                            <div key={index} className="border-l-2 border-purple-200 pl-3">
+                            <div key={index} className="border-l-2 border-line pl-3">
                               {session.title && (
                                 <p className="font-semibold text-gray-900 text-sm">{session.title}</p>
                               )}
@@ -566,7 +566,7 @@ export default function EventDetailPage() {
                             disabled={!isRegistrationAvailable(event)}
                             className={`w-full font-semibold py-3 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 ${
                               isRegistrationAvailable(event)
-                                ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700'
+                                ? 'bg-ink text-white hover:bg-ink-soft'
                                 : 'bg-gray-500 text-gray-300 cursor-not-allowed'
                             }`}
                           >
@@ -583,7 +583,7 @@ export default function EventDetailPage() {
                             disabled={!isRegistrationAvailable(event)}
                             className={`w-full font-semibold py-3 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 ${
                               isRegistrationAvailable(event)
-                                ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700'
+                                ? 'bg-ink text-white hover:bg-ink-soft'
                                 : 'bg-gray-500 text-gray-300 cursor-not-allowed'
                             }`}
                           >
@@ -600,7 +600,7 @@ export default function EventDetailPage() {
                             disabled={!isRegistrationAvailable(event)}
                             className={`w-full font-semibold py-3 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 ${
                               isRegistrationAvailable(event)
-                                ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700'
+                                ? 'bg-ink text-white hover:bg-ink-soft'
                                 : 'bg-gray-500 text-gray-300 cursor-not-allowed'
                             }`}
                           >
@@ -616,7 +616,7 @@ export default function EventDetailPage() {
                             href={event.registrationLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300 flex items-center justify-center gap-2"
+                            className="w-full bg-ink text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2"
                           >
                             Register Now
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
