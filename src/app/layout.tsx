@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { DM_Sans, Instrument_Serif, Montserrat } from "next/font/google";
 import { Analytics } from '@vercel/analytics/react';
 import RecaptchaProvider from "@/components/RecaptchaProvider";
 import "./globals.css";
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: 'swap',
 });
 
@@ -19,21 +27,26 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "East Gate Revival Hub | A Transformational Gathering Place",
-  description: "A Kingdom hub where people are healed, built, and sent. Join us for discipling, deliverance, inner healing, and regional Kingdom impact in Orange Park, FL.",
-  keywords: ["East Gate Revival Hub", "East Gate Jax", "ministry", "church", "Orange Park", "Jacksonville", "Kingdom", "discipling", "deliverance", "inner healing", "prayer"],
-  authors: [{ name: "East Gate Revival Hub" }],
+  metadataBase: new URL("https://www.eastgatejax.com"),
+  title: {
+    default: "East Gate | Real. Different. Church",
+    template: "%s | East Gate",
+  },
+  description: "East Gate is a Spirit-filled church family in Orange Park, Florida. Join us Sundays at 10 AM at 605 Wells Road.",
+  keywords: ["East Gate", "East Gate Jax", "East Gate Revival Hub", "church", "Orange Park", "Jacksonville", "Sunday worship", "prayer", "inner healing", "Kingdom family"],
+  authors: [{ name: "East Gate Kingdom Fellowship" }],
   openGraph: {
-    title: "East Gate Revival Hub | A Transformational Gathering Place",
-    description: "Where the waters run deep • Where people are healed, built, and sent",
+    title: "East Gate | Real. Different. Church",
+    description: "Come worship with us this Sunday at 10 AM in Orange Park, Florida.",
     url: "https://www.eastgatejax.com",
-    siteName: "East Gate Revival Hub",
+    siteName: "East Gate",
     type: "website",
+    images: [{ url: "/images/site/team-outdoor.webp", width: 2400, height: 1600, alt: "The East Gate church family" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "East Gate Revival Hub | A Transformational Gathering Place",
-    description: "Where the waters run deep • Where people are healed, built, and sent",
+    title: "East Gate | Real. Different. Church",
+    description: "Come worship with us this Sunday at 10 AM in Orange Park, Florida.",
   },
   icons: {
     icon: [
@@ -53,8 +66,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${montserrat.variable} antialiased font-sans`}>
+    <html lang="en" className={`${dmSans.variable} ${instrumentSerif.variable} ${montserrat.variable}`}>
+      <body className="antialiased font-sans text-ink">
         <RecaptchaProvider>
           {children}
           <Analytics />

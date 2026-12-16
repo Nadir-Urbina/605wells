@@ -54,7 +54,7 @@ export default function ProductView({ product, images }: { product: StoreProduct
                 key={thumb.key}
                 onClick={() => setImageIndex(index)}
                 className={`relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-md overflow-hidden border-2 ${
-                  index === imageIndex ? 'border-purple-600' : 'border-transparent'
+                  index === imageIndex ? 'border-ink' : 'border-transparent'
                 }`}
                 aria-label={`Show photo ${index + 1}`}
               >
@@ -68,7 +68,7 @@ export default function ProductView({ product, images }: { product: StoreProduct
       <div>
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{product.title}</h1>
         <p className="mt-2 text-2xl">
-          <span className="font-bold text-purple-700">{formatPrice(product.price)}</span>
+          <span className="font-bold text-bronze">{formatPrice(product.price)}</span>
           {product.compareAtPrice && (
             <span className="ml-3 text-lg text-gray-400 line-through">{formatPrice(product.compareAtPrice)}</span>
           )}
@@ -98,10 +98,10 @@ export default function ProductView({ product, images }: { product: StoreProduct
                         }}
                         className={`min-w-[3rem] px-4 py-2 rounded-md border text-sm font-semibold transition-colors ${
                           option._key === variantKey
-                            ? 'border-purple-600 bg-purple-600 text-white'
+                            ? 'border-ink bg-ink text-white'
                             : soldOut
                               ? 'border-gray-200 text-gray-300 line-through cursor-not-allowed'
-                              : 'border-gray-300 text-gray-800 hover:border-purple-600'
+                              : 'border-gray-300 text-gray-800 hover:border-ink'
                         }`}
                       >
                         {option.label}
@@ -137,7 +137,7 @@ export default function ProductView({ product, images }: { product: StoreProduct
             <button
               onClick={handleAdd}
               disabled={!variant}
-              className="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold py-3 px-10 rounded-lg transition-colors"
+              className="w-full sm:w-auto bg-ink hover:bg-ink-soft disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold py-3 px-10 rounded-lg transition-colors"
             >
               {variant ? 'Add to Cart' : 'Choose a size'}
             </button>

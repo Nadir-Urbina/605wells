@@ -9,12 +9,12 @@ export default function StoreBar() {
   return (
     <div className="bg-white border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-        <Link href="/store" className="font-bold text-gray-900 hover:text-purple-700">
+        <Link href="/store" className="font-bold text-gray-900 hover:text-bronze">
           East Gate Store
         </Link>
         <Link
           href="/store/cart"
-          className="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-purple-700"
+          className="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-bronze"
           aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -22,7 +22,7 @@ export default function StoreBar() {
           </svg>
           Cart
           {count > 0 && (
-            <span className="bg-purple-600 text-white text-xs font-bold rounded-full min-w-[1.5rem] h-6 px-1.5 flex items-center justify-center">
+            <span className="bg-ink text-white text-xs font-bold rounded-full min-w-[1.5rem] h-6 px-1.5 flex items-center justify-center">
               {count}
             </span>
           )}

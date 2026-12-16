@@ -17,13 +17,13 @@ export default async function PastEventsPage() {
     <div className="min-h-screen bg-white">
       <Header />
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-purple-700 to-purple-900 text-white py-20">
+      <section className="bg-ink text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Past Events Library
             </h1>
-            <p className="text-xl text-purple-100 max-w-3xl mx-auto">
+            <p className="text-xl text-white/80 max-w-3xl mx-auto">
               Experience powerful moments from our past worship services, teachings, and special events.
               Each recording captures the anointing and presence of God from these gatherings.
             </p>
@@ -85,7 +85,7 @@ function PastEventCard({ event }: { event: SanityPastEvent }) {
           className="w-full h-full object-cover"
         />
         {event.featured && (
-          <div className="absolute top-3 left-3 bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+          <div className="absolute top-3 left-3 bg-ink text-white px-3 py-1 rounded-full text-xs font-semibold">
             Featured
           </div>
         )}
@@ -100,7 +100,7 @@ function PastEventCard({ event }: { event: SanityPastEvent }) {
       <div className="p-6">
         {/* Category Badge */}
         <div className="mb-3">
-          <span className="inline-block bg-purple-100 text-purple-800 text-xs font-semibold px-3 py-1 rounded-full">
+          <span className="inline-block bg-sand text-bronze text-xs font-semibold px-3 py-1 rounded-full">
             {categoryLabels[event.category] || event.category}
           </span>
         </div>
@@ -132,12 +132,12 @@ function PastEventCard({ event }: { event: SanityPastEvent }) {
 
         {/* Footer */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-          <div className="text-2xl font-bold text-purple-600">
+          <div className="text-2xl font-bold text-bronze">
             {event.price === 0 ? 'Free' : `$${event.price.toFixed(2)}`}
           </div>
           <Link
             href={`/past-events/${event.slug.current}`}
-            className="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition-colors text-sm font-semibold"
+            className="bg-ink text-white px-4 py-2 rounded-md hover:bg-ink-soft transition-colors text-sm font-semibold"
           >
             Learn More
           </Link>

@@ -107,13 +107,13 @@ export default function CalendarPage() {
   }, [tbdEvents, selectedCategory, searchTerm]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-cream">
       <Header onDonateClick={() => {}} />
       <div className="pt-20 pb-16">
         <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="mb-8 text-center">
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-2 font-montserrat">Event Calendar</h1>
+              <h1 className="text-4xl sm:text-5xl font-normal text-gray-900 mb-2 font-heading">Event Calendar</h1>
               <p className="text-gray-600">Browse all published events by date. Click an event to view details.</p>
             </div>
 
@@ -126,7 +126,7 @@ export default function CalendarPage() {
                     placeholder="Search by title or session..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ember focus:border-transparent"
                   />
                 </div>
                 <div className="lg:w-80">
@@ -134,7 +134,7 @@ export default function CalendarPage() {
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className="w-full py-3 px-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white"
+                    className="w-full py-3 px-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ember focus:border-transparent bg-white"
                   >
                     {categories.map((c) => (
                       <option key={c.value} value={c.value}>{c.label}</option>
@@ -170,7 +170,7 @@ export default function CalendarPage() {
                       onClick={() => router.push(`/events/${ev.slug.current}`)}
                       className="text-left bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition"
                     >
-                      <div className="text-purple-700 font-semibold mb-1">{ev.title}</div>
+                      <div className="text-bronze font-semibold mb-1">{ev.title}</div>
                       <div className="text-gray-600 text-sm line-clamp-2">{ev.description}</div>
                       {ev.location?.name && (
                         <div className="text-gray-500 text-xs mt-2">Location: {ev.location.name}</div>

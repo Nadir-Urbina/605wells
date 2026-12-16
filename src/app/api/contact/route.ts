@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { CONTACT_TOPICS, isContactTopic } from '@/lib/contactTopics';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -9,6 +10,7 @@ const ADMIN_NOTIFICATION_EMAIL = (data: {
   email: string;
   phone?: string;
   message: string;
+  topicLabel?: string;
   timestamp: string;
 }) => `
 <!DOCTYPE html>
@@ -36,6 +38,12 @@ const ADMIN_NOTIFICATION_EMAIL = (data: {
     </div>
     
     <div class="content">
+      ${data.topicLabel ? `
+      <div class="field">
+        <span class="label">Topic:</span>
+        <div class="value">${data.topicLabel}</div>
+      </div>
+      ` : ''}
       <div class="field">
         <span class="label">Name:</span>
         <div class="value">${data.name}</div>
@@ -201,7 +209,9 @@ function isGibberish(text: string): boolean {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email, phone, message, recaptchaToken, honeypot } = body;
+    const { name, email, phone, message, recaptchaToken, honeypot, topic } = body;
+    // Only known topics are used; anything else is ignored
+    const topicLabel = isContactTopic(topic) && topic !== 'general' ? CONTACT_TOPICS[topic] : undefined;
 
     // Honeypot check - if filled, it's a bot
     if (honeypot) {
@@ -281,12 +291,15 @@ export async function POST(request: NextRequest) {
       from: 'East Gate Contact Form <noreply@eastgatejax.com>',
       to: ['admin@eastgatejax.com'],
       replyTo: email,
-      subject: `New message from East Gate Revival Hub Contact Page`,
+      subject: topicLabel
+        ? `${topicLabel} from the East Gate website`
+        : `New message from East Gate Revival Hub Contact Page`,
       html: ADMIN_NOTIFICATION_EMAIL({
         name,
         email,
         phone,
         message,
+        topicLabel,
         timestamp
       }),
     });

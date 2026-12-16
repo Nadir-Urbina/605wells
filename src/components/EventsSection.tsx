@@ -76,10 +76,10 @@ export default function EventsSection() {
 
   if (loading) {
     return (
-      <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 to-blue-50">
+      <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-cream">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 font-montserrat">
+            <h2 className="font-heading font-normal text-5xl sm:text-6xl text-ink mb-4">
               Upcoming Events
             </h2>
             <div className="animate-pulse">
@@ -105,7 +105,7 @@ export default function EventsSection() {
 
   if (events.length === 0) {
     return (
-      <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 to-blue-50">
+      <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-cream">
         <div className="max-w-6xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -113,7 +113,7 @@ export default function EventsSection() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 font-montserrat">
+            <h2 className="font-heading font-normal text-5xl sm:text-6xl text-ink mb-4">
               Upcoming Events
             </h2>
             <p className="text-lg text-gray-600 mb-8">
@@ -121,7 +121,7 @@ export default function EventsSection() {
             </p>
             <Link
               href="/events"
-              className="inline-flex items-center bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300"
+              className="inline-flex items-center bg-ink text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300"
             >
               View All Events
             </Link>
@@ -132,7 +132,7 @@ export default function EventsSection() {
   }
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 to-blue-50">
+    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-cream">
       <div className="max-w-6xl mx-auto">
         <motion.div
           className="text-center mb-12 sm:mb-16"
@@ -141,7 +141,7 @@ export default function EventsSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-montserrat">
+          <h2 className="font-heading font-normal text-5xl sm:text-6xl text-ink mb-6">
             Upcoming Events
           </h2>
           <p className="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto">
@@ -173,7 +173,7 @@ export default function EventsSection() {
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-purple-400 to-blue-500 flex items-center justify-center">
+                    <div className="w-full h-full bg-ink flex items-center justify-center">
                       <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
@@ -182,22 +182,22 @@ export default function EventsSection() {
                   
                   {/* Date Badge */}
                   <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-lg px-3 py-2 text-center shadow-lg">
-                    <div className="text-xs font-semibold text-purple-600 uppercase">{month}</div>
+                    <div className="text-xs font-semibold text-bronze uppercase">{month}</div>
                     <div className="text-lg font-bold text-gray-900">{day}</div>
                   </div>
 
                   {/* Price Badge */}
                   {event.registrationType === 'hybrid' && event.price !== undefined && event.onlinePrice !== undefined ? (
                     <div className="absolute top-4 right-4 flex flex-col gap-1">
-                      <div className="bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-semibold text-center">
+                      <div className="bg-ink text-white px-3 py-1 rounded-full text-xs font-semibold text-center">
                         In-Person: {event.price === 0 ? 'Free' : `$${event.price}`}
                       </div>
-                      <div className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold text-center">
+                      <div className="bg-ink text-white px-3 py-1 rounded-full text-xs font-semibold text-center">
                         Online: {event.onlinePrice === 0 ? 'Free' : `$${event.onlinePrice}`}
                       </div>
                     </div>
                   ) : (
-                    <div className="absolute top-4 right-4 bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                    <div className="absolute top-4 right-4 bg-ink text-white px-3 py-1 rounded-full text-sm font-semibold">
                       {formatPrice(event)}
                     </div>
                   )}
@@ -212,7 +212,7 @@ export default function EventsSection() {
                     <span className="text-sm text-gray-600">{timeDisplay}</span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-purple-600 transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-bronze transition-colors duration-300">
                     {event.title}
                   </h3>
 
@@ -233,7 +233,7 @@ export default function EventsSection() {
                   <div className="flex gap-3">
                     <Link
                       href={`/events/${event.slug.current}`}
-                      className="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white text-center py-2 px-4 rounded-lg font-semibold hover:from-purple-700 hover:to-blue-700 transition-all duration-300"
+                      className="flex-1 bg-ink text-white text-center py-2 px-4 rounded-lg font-semibold transition-all duration-300"
                     >
                       Learn More
                     </Link>
@@ -242,7 +242,7 @@ export default function EventsSection() {
                         href={event.registrationLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 border-2 border-purple-600 text-purple-600 text-center py-2 px-4 rounded-lg font-semibold hover:bg-purple-600 hover:text-white transition-all duration-300"
+                        className="flex-1 border-2 border-ink text-bronze text-center py-2 px-4 rounded-lg font-semibold hover:bg-ink-soft hover:text-white transition-all duration-300"
                       >
                         Register
                       </a>
@@ -264,7 +264,7 @@ export default function EventsSection() {
         >
           <Link
             href="/events"
-            className="inline-flex items-center bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl"
+            className="inline-flex items-center bg-ink text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl"
           >
             View All Events
             <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
