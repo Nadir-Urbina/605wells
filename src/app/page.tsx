@@ -68,8 +68,7 @@ export default function Home() {
               </p>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-stone">
                 There&apos;s room for you at East Gate. We&apos;re a Spirit-filled church family with a hunger for the
-                presence of Jesus. We open the Scriptures together and make time to listen to the Holy Spirit. What
-                starts here continues around tables in homes across our region.
+                presence of Jesus. We open the Scriptures together and make time to listen to the Holy Spirit.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
                 <ButtonLink href="/about">Meet our church family</ButtonLink>

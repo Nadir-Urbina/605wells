@@ -24,13 +24,6 @@ export const ministries: Ministry[] = [
     },
   },
   {
-    slug: 'horizon-houses',
-    name: 'Horizon Houses',
-    description:
-      'What starts on Sunday continues around tables in homes across our region. Horizon Houses are home gatherings where people open the Scriptures, pray and share life together during the week.',
-    cta: 'Find a home gathering',
-  },
-  {
     slug: 'prayer',
     name: 'Prayer & intercession',
     description:

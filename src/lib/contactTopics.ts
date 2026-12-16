@@ -4,7 +4,6 @@ export const CONTACT_TOPICS = {
   prayer: 'Prayer request',
   visit: 'Planning a visit',
   'inner-healing': 'Inner Healing & Deliverance',
-  'horizon-houses': 'Horizon Houses',
   discipleship: 'Discipleship & training',
 } as const;
 

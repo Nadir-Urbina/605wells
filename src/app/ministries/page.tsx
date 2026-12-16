@@ -9,7 +9,7 @@ import { CHURCH } from '@/lib/church';
 export const metadata: Metadata = {
   title: 'Ministries',
   description:
-    'Life at the Hub: Sunday mornings at 605 Wells Road, home gatherings, prayer, inner healing and training across the region.',
+    'Life at the Hub: Sunday mornings at 605 Wells Road, prayer, inner healing and training across the region.',
 };
 
 export default function MinistriesPage() {
