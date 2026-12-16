@@ -21,6 +21,13 @@ const hubDescriptors = [
 
 const values = ['Honor', 'Hunger', 'Humility', 'Holiness'];
 
+const elders = [
+  'Nadir & Rubi Urbina',
+  'Robert & Victoria Gutierrez',
+  'Mark & Elizabeth Wright',
+  'Marcos & Nyvia Silva',
+];
+
 export default function OurStoryPage() {
   return (
     <div className="min-h-screen bg-cream">
@@ -97,6 +104,29 @@ export default function OurStoryPage() {
                 sizes="560px"
                 className="object-cover"
               />
+            </div>
+          </div>
+
+          {/* Elders */}
+          <div className="max-w-6xl mx-auto mt-16 sm:mt-24 border-t border-line pt-12 sm:pt-16">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
+              <div className="lg:col-span-4">
+                <p className="text-lg font-semibold text-bronze">Elders</p>
+                <Display as="h3" className="mt-3 text-4xl sm:text-5xl">
+                  Here to care for you
+                </Display>
+                <p className="mt-5 text-[1.05rem] leading-relaxed text-stone">
+                  Our elders serve alongside Joshua and Coral. Look for them on a Sunday morning, or reach out and we will
+                  connect you.
+                </p>
+              </div>
+              <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
+                {elders.map((name) => (
+                  <li key={name} className="rounded-2xl border border-line bg-cream px-6 py-6">
+                    <span className="font-heading text-3xl leading-tight">{name}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

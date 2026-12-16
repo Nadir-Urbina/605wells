@@ -19,11 +19,8 @@ export const CHURCH = {
   email: 'admin@eastgatejax.com',
   mapsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=605+Wells+Rd%2C+Orange+Park%2C+FL+32073',
-  /**
-   * A recorded Sunday gathering for "Watch a service".
-   * Leave as null to hide the button until a link is chosen.
-   */
-  serviceVideoUrl: null as string | null,
+  /** Where "Watch a service" sends people. Set to null to hide the button. */
+  serviceVideoUrl: 'https://www.youtube.com/@EastGateJax' as string | null,
 } as const;
 
 export const fullAddress = `${CHURCH.street}, ${CHURCH.city}, ${CHURCH.state} ${CHURCH.zip}`;
