@@ -18,17 +18,17 @@ export default function PrayerPage() {
       <main className="pt-16 sm:pt-20">
         <section className="relative overflow-hidden text-white min-h-[calc(100vh-80px)] flex items-center">
           {/* Photo sits to the right so the words stay clear of the worship team */}
-          <div className="absolute inset-0 lg:left-[38%]">
+          <div className="absolute inset-0">
             <Image
               src="/images/site/prayer-joshua-bw.webp"
               alt="Dr. Joshua Todd leading prayer during worship"
               fill
               priority
-              sizes="(min-width: 1024px) 62vw, 100vw"
-              className="object-cover object-[62%_center]"
+              sizes="100vw"
+              className="object-cover object-[80%_center]"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/20 lg:via-ink/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-transparent lg:from-ink lg:via-ink/70 lg:to-transparent" />
           <div className="absolute inset-0 bg-ink/55 lg:hidden" />
 
           <div className="relative w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-20 sm:py-28">
@@ -38,7 +38,8 @@ export default function PrayerPage() {
                 Prayer at East Gate
               </Eyebrow>
               <Display as="h1" className="text-[4rem] sm:text-[6rem] text-white">
-                Can we pray with you?
+                Can we pray <br className="hidden sm:block" />
+                with you?
               </Display>
               <p className="mt-7 text-lg sm:text-xl leading-relaxed text-white/90">
                 You don&apos;t have to tell your whole story to ask for prayer. A simple &ldquo;I&apos;d like someone to
