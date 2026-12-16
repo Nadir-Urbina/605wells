@@ -66,8 +66,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${dmSans.variable} ${instrumentSerif.variable} ${montserrat.variable} antialiased font-sans text-ink`}>
+    <html lang="en" className={`${dmSans.variable} ${instrumentSerif.variable} ${montserrat.variable}`}>
+      <body className="antialiased font-sans text-ink">
         <RecaptchaProvider>
           {children}
           <Analytics />
