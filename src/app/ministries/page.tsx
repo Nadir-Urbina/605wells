@@ -55,7 +55,7 @@ export default function MinistriesPage() {
           {/* Directory */}
           <div className="lg:col-span-7 space-y-14">
             <section id="sundays" className="scroll-mt-32">
-              <h2 className="font-display text-4xl sm:text-5xl leading-none">Sunday mornings</h2>
+              <h2 className="font-heading text-4xl sm:text-5xl leading-none">Sunday mornings</h2>
               <p className="mt-5 text-[1.05rem] leading-relaxed text-stone">
                 Everything starts with worship. Our church family meets every {CHURCH.serviceDay} at{' '}
                 {CHURCH.serviceTimeLabel} at {CHURCH.street} in {CHURCH.city}. Come as you are.
@@ -73,7 +73,7 @@ export default function MinistriesPage() {
                     <Image src={m.image.src} alt={m.image.alt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
                   </div>
                 )}
-                <h2 className="font-display text-4xl sm:text-5xl leading-none">{m.name}</h2>
+                <h2 className="font-heading text-4xl sm:text-5xl leading-none">{m.name}</h2>
                 <p className="mt-5 text-[1.05rem] leading-relaxed text-stone">{m.description}</p>
                 <div className="mt-7">
                   <ButtonLink href={`/contact?topic=${m.slug}`}>{m.cta}</ButtonLink>

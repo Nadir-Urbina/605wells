@@ -20,7 +20,7 @@ export default function SundayBar() {
             </div>
             <div>
               <Eyebrow className="hidden sm:block mb-1">Sunday gathering</Eyebrow>
-              <p className="font-display text-3xl sm:text-[2.6rem] leading-none">
+              <p className="font-heading text-3xl sm:text-[2.6rem] leading-none">
                 {CHURCH.serviceDay}s at {CHURCH.serviceTimeLabel}
               </p>
               <p className="md:hidden mt-1.5 text-stone">

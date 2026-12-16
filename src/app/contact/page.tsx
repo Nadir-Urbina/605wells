@@ -120,7 +120,7 @@ export default function Contact() {
 
           <div className="lg:col-span-7">
             <div className="rounded-2xl bg-sand p-6 sm:p-10">
-              <h2 className="font-display text-4xl leading-none">{isPrayer ? 'Prayer request' : 'Send us a message'}</h2>
+              <h2 className="font-heading text-4xl leading-none">{isPrayer ? 'Prayer request' : 'Send us a message'}</h2>
 
               {submitStatus === 'success' && (
                 <div className="mt-6 rounded-xl border border-emerald-300 bg-emerald-50 p-4" role="status">

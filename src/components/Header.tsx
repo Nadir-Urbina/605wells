@@ -221,7 +221,7 @@ export default function Header(_props: HeaderProps) {
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block py-2.5 font-display text-3xl ${isActive(item.href) ? 'text-gold' : 'text-white'}`}
+                  className={`block py-2.5 font-heading text-3xl ${isActive(item.href) ? 'text-gold' : 'text-white'}`}
                 >
                   {item.name}
                 </Link>

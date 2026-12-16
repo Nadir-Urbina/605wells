@@ -14,20 +14,20 @@ export default function Home() {
       <main>
         {/* Welcome */}
         <section id="home" className="relative bg-ink pt-16 sm:pt-20">
-          <div className="relative h-[46vh] min-h-[300px] sm:h-[calc(100vh-80px)] sm:min-h-[620px] sm:max-h-[860px]">
+          <div className="relative h-[46vh] min-h-[300px] sm:h-[calc(100vh-80px)] sm:min-h-[600px] sm:max-h-[780px]">
             <Image
               src="/images/site/team-outdoor.webp"
               alt="The East Gate church family standing together outside 605 Wells Road"
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[center_30%]"
+              className="object-cover object-[center_18%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/10 to-black/80 sm:via-black/20" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-black/15 to-black/85 sm:via-black/25" />
           </div>
 
           <div className="relative sm:absolute sm:inset-x-0 sm:bottom-0 px-5 pb-12 pt-8 sm:pt-0 sm:pb-16 text-center text-white">
-            <Display as="h1" className="text-[4.2rem] sm:text-[6.5rem] lg:text-[7.5rem] text-white drop-shadow-sm">
+            <Display as="h1" className="text-[4.2rem] sm:text-[6rem] lg:text-[6.8rem] text-white drop-shadow-sm">
               East Gate
             </Display>
             <p className="mt-2 text-2xl sm:text-[2.1rem] font-semibold text-gold">{CHURCH.tagline}</p>

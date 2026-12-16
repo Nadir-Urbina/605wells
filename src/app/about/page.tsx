@@ -132,7 +132,7 @@ export default function OurStoryPage() {
                 <Eyebrow tone="gold" className="mb-5">How we live it</Eyebrow>
                 <ul className="space-y-4">
                   {values.map((v) => (
-                    <li key={v} className="font-display text-4xl sm:text-5xl leading-none">
+                    <li key={v} className="font-heading text-4xl sm:text-5xl leading-none">
                       {v}
                     </li>
                   ))}

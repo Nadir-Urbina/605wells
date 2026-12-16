@@ -24,7 +24,7 @@ export function Display({
   className?: string;
 }) {
   return (
-    <Tag className={`font-display font-normal leading-[0.95] tracking-[-0.01em] ${className}`}>
+    <Tag className={`font-heading font-normal leading-[0.95] tracking-[-0.01em] ${className}`}>
       {children}
       {dot && <span className="text-ember">.</span>}
     </Tag>

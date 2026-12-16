@@ -79,7 +79,7 @@ export default function EventsSection() {
       <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-cream">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-display font-normal text-5xl sm:text-6xl text-ink mb-4">
+            <h2 className="font-heading font-normal text-5xl sm:text-6xl text-ink mb-4">
               Upcoming Events
             </h2>
             <div className="animate-pulse">
@@ -113,7 +113,7 @@ export default function EventsSection() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-display font-normal text-5xl sm:text-6xl text-ink mb-4">
+            <h2 className="font-heading font-normal text-5xl sm:text-6xl text-ink mb-4">
               Upcoming Events
             </h2>
             <p className="text-lg text-gray-600 mb-8">
@@ -141,7 +141,7 @@ export default function EventsSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="font-display font-normal text-5xl sm:text-6xl text-ink mb-6">
+          <h2 className="font-heading font-normal text-5xl sm:text-6xl text-ink mb-6">
             Upcoming Events
           </h2>
           <p className="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto">

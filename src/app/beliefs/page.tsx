@@ -77,7 +77,7 @@ export default function BeliefsPage() {
             {themes.map((t) => (
               <article key={t.title}>
                 <div className="text-bronze">{t.icon}</div>
-                <h2 className="mt-6 font-display text-4xl sm:text-[2.7rem] leading-none">{t.title}</h2>
+                <h2 className="mt-6 font-heading text-4xl sm:text-[2.7rem] leading-none">{t.title}</h2>
                 <p className="mt-5 text-[1.05rem] leading-relaxed text-stone">{t.body}</p>
                 <a
                   href={bibleLink(t.reference)}
