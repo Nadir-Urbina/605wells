@@ -1,8 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
   --font-serif: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+
+  /* East Gate "Real. Different. Church" palette */
+  --color-ink: #1c1a17;
+  --color-ink-soft: #2a2723;
+  --color-cream: #fdfbf6;
+  --color-sand: #f4efe6;
+  --color-line: #ddd5c8;
+  --color-stone: #5d574e;
+  --color-gold: #eac47e;
+  --color-gold-deep: #d8ab5c;
+  --color-bronze: #8b5a1e;
+  --color-ember: #c0883c;
+}
+
+html {
+  /* Keep anchored headings clear of the fixed header */
+  scroll-padding-top: 6.5rem;
 }
 
 .font-montserrat {
