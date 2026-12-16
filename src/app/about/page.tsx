@@ -15,7 +15,7 @@ const hubDescriptors = [
   'House of prayer',
   'Family table',
   'Center of worship',
-  'Launching pad for leaders',
+  'Launching pad for laborers',
   'Hub of commissioning',
 ];
 
