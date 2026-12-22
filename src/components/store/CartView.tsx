@@ -41,7 +41,7 @@ export default function CartView({ settings }: { settings: StoreSettings | null 
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center">
         <h1 className="text-2xl font-bold text-gray-900">Your cart is empty</h1>
-        <Link href="/store" className="inline-block mt-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-8 rounded-lg">
+        <Link href="/store" className="inline-block mt-6 bg-ink hover:bg-ink-soft text-white font-semibold py-3 px-8 rounded-lg">
           Browse the Store
         </Link>
       </div>
@@ -97,7 +97,7 @@ export default function CartView({ settings }: { settings: StoreSettings | null 
                   <label
                     key={method}
                     className={`flex items-start gap-3 p-3 border rounded-md cursor-pointer ${
-                      deliveryMethod === method ? 'border-purple-600 bg-purple-50' : 'border-gray-200'
+                      deliveryMethod === method ? 'border-ink bg-sand' : 'border-gray-200'
                     }`}
                   >
                     <input
@@ -146,7 +146,7 @@ export default function CartView({ settings }: { settings: StoreSettings | null 
           <button
             onClick={handleCheckout}
             disabled={isSubmitting || !settings}
-            className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-300 text-white font-bold py-3 rounded-lg transition-colors"
+            className="w-full bg-ink hover:bg-ink-soft disabled:bg-gray-300 text-white font-bold py-3 rounded-lg transition-colors"
           >
             {isSubmitting ? 'Opening secure checkout…' : 'Check Out'}
           </button>

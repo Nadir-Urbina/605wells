@@ -45,14 +45,14 @@ export default async function OrderConfirmedPage({ searchParams }: Props) {
           <h1 className="text-2xl font-bold text-gray-900">We couldn&apos;t find that order</h1>
           <p className="text-gray-700 mt-4">
             If you completed a payment, check your email for a confirmation, or contact us at{' '}
-            <a href="mailto:info@eastgatejax.com" className="text-purple-700 underline">
+            <a href="mailto:info@eastgatejax.com" className="text-bronze underline">
               info@eastgatejax.com
             </a>
             .
           </p>
         </>
       )}
-      <Link href="/store" className="inline-block mt-8 text-purple-700 hover:text-purple-900 font-semibold">
+      <Link href="/store" className="inline-block mt-8 text-bronze hover:text-bronze font-semibold">
         ← Back to the Store
       </Link>
     </div>

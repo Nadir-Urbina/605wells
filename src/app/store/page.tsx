@@ -51,7 +51,7 @@ export default async function StorePage() {
                 <div className="p-3 sm:p-4">
                   <h2 className="font-semibold text-gray-900 text-sm sm:text-base">{product.title}</h2>
                   <p className="mt-1 text-sm sm:text-base">
-                    <span className="font-bold text-purple-700">{formatPrice(product.price)}</span>
+                    <span className="font-bold text-bronze">{formatPrice(product.price)}</span>
                     {product.compareAtPrice && (
                       <span className="ml-2 text-gray-400 line-through">{formatPrice(product.compareAtPrice)}</span>
                     )}

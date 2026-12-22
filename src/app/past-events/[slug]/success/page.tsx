@@ -37,29 +37,29 @@ export default function PastEventSuccessPage() {
           </p>
 
           {/* Information Box */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8 text-left">
-            <h2 className="text-lg font-semibold text-blue-900 mb-3">What happens next?</h2>
-            <ul className="space-y-3 text-blue-800">
+          <div className="bg-sand border border-line rounded-lg p-6 mb-8 text-left">
+            <h2 className="text-lg font-semibold text-bronze mb-3">What happens next?</h2>
+            <ul className="space-y-3 text-bronze">
               <li className="flex items-start">
-                <svg className="w-6 h-6 text-blue-600 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="w-6 h-6 text-bronze mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
                 <span><strong>Check Your Email:</strong> We&apos;ve sent you an email with your unique access link and token</span>
               </li>
               <li className="flex items-start">
-                <svg className="w-6 h-6 text-blue-600 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="w-6 h-6 text-bronze mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
                 <span><strong>Click the Link:</strong> Use the link in your email to watch the recording anytime</span>
               </li>
               <li className="flex items-start">
-                <svg className="w-6 h-6 text-blue-600 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="w-6 h-6 text-bronze mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
                 <span><strong>Unlimited Access:</strong> Watch as many times as you&apos;d like - your access never expires</span>
               </li>
               <li className="flex items-start">
-                <svg className="w-6 h-6 text-blue-600 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="w-6 h-6 text-bronze mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
                 <span><strong>Save Your Token:</strong> Keep the email safe - you&apos;ll need it to access the recording</span>
@@ -89,7 +89,7 @@ export default function PastEventSuccessPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/past-events"
-              className="bg-purple-600 text-white px-6 py-3 rounded-md hover:bg-purple-700 transition-colors font-semibold"
+              className="bg-ink text-white px-6 py-3 rounded-md hover:bg-ink-soft transition-colors font-semibold"
             >
               Browse More Events
             </Link>
@@ -105,7 +105,7 @@ export default function PastEventSuccessPage() {
           <div className="mt-8 pt-8 border-t border-gray-200">
             <p className="text-sm text-gray-600">
               Need help? Contact us at{' '}
-              <a href="mailto:info@eastgatejax.com" className="text-purple-600 hover:underline font-semibold">
+              <a href="mailto:info@eastgatejax.com" className="text-bronze hover:underline font-semibold">
                 info@eastgatejax.com
               </a>
             </p>

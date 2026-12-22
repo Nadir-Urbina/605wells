@@ -126,7 +126,7 @@ export default function EventsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-cream">
       <Header onDonateClick={() => setIsDonateFormOpen(true)} />
       
       <div className="pt-20 pb-16">
@@ -138,7 +138,7 @@ export default function EventsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-6 font-montserrat">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal text-gray-900 mb-6 font-heading">
                 Kingdom Events
               </h1>
               <p className="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto mb-8">
@@ -170,7 +170,7 @@ export default function EventsPage() {
                       placeholder="Search by title or description..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ember focus:border-transparent"
                     />
                     <svg className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -187,7 +187,7 @@ export default function EventsPage() {
                     id="category"
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-white"
+                    className="w-full py-3 px-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ember focus:border-transparent bg-white"
                   >
                     {categories.map((category) => (
                       <option key={category.value} value={category.value}>
@@ -264,7 +264,7 @@ export default function EventsPage() {
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-purple-400 to-blue-500 flex items-center justify-center">
+                          <div className="w-full h-full bg-ink flex items-center justify-center">
                             <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
@@ -273,22 +273,22 @@ export default function EventsPage() {
                         
                         {/* Date Badge */}
                         <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-lg px-3 py-2 text-center shadow-lg">
-                          <div className="text-xs font-semibold text-purple-600 uppercase">{month}</div>
+                          <div className="text-xs font-semibold text-bronze uppercase">{month}</div>
                           <div className="text-lg font-bold text-gray-900">{day}</div>
                         </div>
 
                         {/* Price Badge */}
                         {event.registrationType === 'hybrid' && event.price !== undefined && event.onlinePrice !== undefined ? (
                           <div className="absolute top-4 right-4 flex flex-col gap-1">
-                            <div className="bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-semibold text-center">
+                            <div className="bg-ink text-white px-3 py-1 rounded-full text-xs font-semibold text-center">
                               In-Person: {event.price === 0 ? 'Free' : `$${event.price}`}
                             </div>
-                            <div className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold text-center">
+                            <div className="bg-ink text-white px-3 py-1 rounded-full text-xs font-semibold text-center">
                               Online: {event.onlinePrice === 0 ? 'Free' : `$${event.onlinePrice}`}
                             </div>
                           </div>
                         ) : (
-                          <div className="absolute top-4 right-4 bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                          <div className="absolute top-4 right-4 bg-ink text-white px-3 py-1 rounded-full text-sm font-semibold">
                             {formatPrice(event)}
                           </div>
                         )}
@@ -310,7 +310,7 @@ export default function EventsPage() {
                            <span className="text-sm text-gray-600">{timeDisplay}</span>
                          </div>
 
-                        <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-purple-600 transition-colors duration-300">
+                        <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-bronze transition-colors duration-300">
                           {event.title}
                         </h3>
 
@@ -335,7 +335,7 @@ export default function EventsPage() {
                         <div className="flex gap-3">
                           <Link
                             href={`/events/${event.slug.current}`}
-                            className="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white text-center py-2 px-4 rounded-lg font-semibold hover:from-purple-700 hover:to-blue-700 transition-all duration-300"
+                            className="flex-1 bg-ink text-white text-center py-2 px-4 rounded-lg font-semibold transition-all duration-300"
                           >
                             Learn More
                           </Link>
@@ -344,7 +344,7 @@ export default function EventsPage() {
                               href={event.registrationLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex-1 border-2 border-purple-600 text-purple-600 text-center py-2 px-4 rounded-lg font-semibold hover:bg-purple-600 hover:text-white transition-all duration-300"
+                              className="flex-1 border-2 border-ink text-bronze text-center py-2 px-4 rounded-lg font-semibold hover:bg-ink-soft hover:text-white transition-all duration-300"
                             >
                               Register
                             </a>

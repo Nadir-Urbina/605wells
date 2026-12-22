@@ -15,7 +15,7 @@ export default function PaidThankYouPage() {
       <main className="flex-1 flex items-center justify-center px-4 py-24">
         <div className="max-w-lg w-full text-center">
           <div className="flex justify-center mb-6">
-            <svg className="w-16 h-16 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <svg className="w-16 h-16 text-bronze" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
@@ -28,7 +28,7 @@ export default function PaidThankYouPage() {
             Your registration has been confirmed and your payment was processed successfully.
           </p>
 
-          <div className="bg-purple-50 border border-purple-100 rounded-xl px-6 py-5 text-left mb-8 space-y-2">
+          <div className="bg-sand border border-line rounded-xl px-6 py-5 text-left mb-8 space-y-2">
             <p className="text-gray-700">
               A confirmation email should arrive in your inbox within the next <strong>10 minutes</strong>.
             </p>
@@ -39,7 +39,7 @@ export default function PaidThankYouPage() {
 
           <Link
             href="/"
-            className="inline-block bg-purple-700 hover:bg-purple-800 text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+            className="inline-block bg-ink hover:bg-ink-soft text-white font-semibold px-8 py-3 rounded-lg transition-colors"
           >
             Back to Home
           </Link>
@@ -48,7 +48,7 @@ export default function PaidThankYouPage() {
             Having trouble?{' '}
             <a
               href="mailto:admin@eastgatejax.com"
-              className="text-purple-700 hover:underline font-medium"
+              className="text-bronze hover:underline font-medium"
             >
               admin@eastgatejax.com
             </a>

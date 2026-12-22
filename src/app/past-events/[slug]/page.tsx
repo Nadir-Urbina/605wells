@@ -71,7 +71,7 @@ export default async function PastEventDetailPage({ params }: Props) {
         <div className="absolute bottom-0 left-0 right-0 p-8">
           <div className="max-w-7xl mx-auto">
             <div className="mb-4">
-              <span className="inline-block bg-purple-600 text-white text-sm font-semibold px-4 py-2 rounded-full">
+              <span className="inline-block bg-ink text-white text-sm font-semibold px-4 py-2 rounded-full">
                 {categoryLabels[event.category] || event.category}
               </span>
             </div>
@@ -115,7 +115,7 @@ export default async function PastEventDetailPage({ params }: Props) {
                 <ol className="divide-y divide-gray-200 border border-gray-200 rounded-lg">
                   {event.sessions.map((session, index) => (
                     <li key={session._key} className="flex items-start gap-4 p-4">
-                      <span className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-semibold flex items-center justify-center text-sm">
+                      <span className="flex-shrink-0 w-8 h-8 rounded-full bg-sand text-bronze font-semibold flex items-center justify-center text-sm">
                         {index + 1}
                       </span>
                       <div>
@@ -132,12 +132,12 @@ export default async function PastEventDetailPage({ params }: Props) {
 
             {/* Speakers */}
             {event.speakers && event.speakers.length > 0 && (
-              <div className="mb-8 p-6 bg-purple-50 rounded-lg">
+              <div className="mb-8 p-6 bg-sand rounded-lg">
                 <h2 className="text-xl font-bold text-gray-900 mb-3">Featured Speakers</h2>
                 <ul className="space-y-2">
                   {event.speakers.map((speaker, index) => (
                     <li key={index} className="text-gray-700 flex items-center">
-                      <svg className="w-5 h-5 text-purple-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="w-5 h-5 text-bronze mr-2" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                       </svg>
                       {speaker}
@@ -169,7 +169,7 @@ export default async function PastEventDetailPage({ params }: Props) {
           <div className="lg:col-span-1">
             <div className="bg-white border-2 border-gray-200 rounded-lg p-6 sticky top-4">
               <div className="mb-6">
-                <div className="text-3xl font-bold text-purple-600 mb-2">
+                <div className="text-3xl font-bold text-bronze mb-2">
                   {event.price === 0 ? 'Free' : `$${event.price.toFixed(2)}`}
                 </div>
                 <p className="text-gray-600 text-sm">
@@ -252,10 +252,10 @@ export default async function PastEventDetailPage({ params }: Props) {
                         />
                       </div>
                       <div className="p-4">
-                        <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-purple-600 transition-colors">
+                        <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-bronze transition-colors">
                           {relatedEvent.title}
                         </h3>
-                        <div className="text-lg font-bold text-purple-600">
+                        <div className="text-lg font-bold text-bronze">
                           {relatedEvent.price === 0 ? 'Free' : `$${relatedEvent.price.toFixed(2)}`}
                         </div>
                       </div>
