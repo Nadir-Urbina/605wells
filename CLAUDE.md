@@ -91,5 +91,6 @@ A multi-step system for scheduling virtual ministry sessions with team members.
 | `/api/webhooks/daily` | Daily.co recording webhooks |
 | `/api/create-payment-intent` | Generic Stripe payment intent |
 | `/api/mailchimp-subscribe` | Mailchimp list subscription |
+| `/api/newsletter` | Newsletter signup (Mailchimp, with an email to admin@ if Mailchimp fails) |
 | `/api/contact` | Contact form submission |
 | `/api/ministry-session-request` | Ministry session request form |
