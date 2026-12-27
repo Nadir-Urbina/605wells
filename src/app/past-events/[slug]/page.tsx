@@ -5,6 +5,7 @@ import { client, pastEventQueries, urlFor, SanityPastEvent } from '@/lib/sanity'
 import { PortableText } from '@portabletext/react'
 import PastEventCheckoutForm from '@/components/PastEventCheckoutForm'
 import Header from '@/components/Header'
+import Footer from '@/components/Footer'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -267,6 +268,7 @@ export default async function PastEventDetailPage({ params }: Props) {
           </div>
         )}
       </div>
+      <Footer />
     </div>
   )
 }

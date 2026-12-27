@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { client, pastEventQueries, urlFor, SanityPastEvent } from '@/lib/sanity'
 import Header from '@/components/Header'
+import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Past Events | East Gate Revival Hub',
@@ -49,6 +50,7 @@ export default async function PastEventsPage() {
           )}
         </div>
       </section>
+      <Footer />
     </div>
   )
 }

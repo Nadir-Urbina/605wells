@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import KingdomBuilderForm from '@/components/KingdomBuilderForm';
 import { client, eventQueries, urlFor, type SanityEvent, type EventSession } from '@/lib/sanity';
 
@@ -365,6 +366,7 @@ export default function EventsPage() {
         onClose={() => setIsDonateFormOpen(false)}
         onPaymentSuccess={() => setIsDonateFormOpen(false)}
       />
+      <Footer />
     </div>
   );
 } 

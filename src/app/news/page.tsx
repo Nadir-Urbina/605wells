@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { track } from '@vercel/analytics';
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { useState } from "react";
 
 export default function News() {
@@ -82,6 +83,7 @@ export default function News() {
           </motion.div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 } 

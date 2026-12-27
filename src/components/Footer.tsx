@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Lockup } from '@/components/Header';
+import NewsletterForm from '@/components/site/NewsletterForm';
 import { CHURCH, fullAddress } from '@/lib/church';
 import { CASH_APP_CASHTAG, CASH_APP_URL, TITHELY_GIVE_URL } from '@/lib/giving';
 
@@ -29,14 +30,28 @@ const columns = [
       { name: 'Past Events', href: '/past-events' },
       { name: 'Store', href: '/store' },
       { name: 'News', href: '/news' },
+      { name: 'Newsletter', href: '/newsletter' },
     ],
   },
 ];
 
-export default function Footer() {
+export default function Footer({ showNewsletter = true }: { showNewsletter?: boolean }) {
   return (
     <footer className="bg-ink text-white/80">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-16">
+        {showNewsletter && (
+          <section aria-label="Newsletter" className="mb-12 grid gap-6 border-b border-white/10 pb-12 text-white lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <p className="font-heading text-4xl leading-none">Hear what&apos;s next</p>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-white/70">
+                Get upcoming news from East Gate by email.
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <NewsletterForm variant="footer" />
+            </div>
+          </section>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-5">
             <Link href="/" aria-label="East Gate home" className="inline-block">

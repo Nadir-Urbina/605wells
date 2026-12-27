@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import EventRegistrationForm from '@/components/EventRegistrationForm';
 import FreeEventRegistrationForm from '@/components/FreeEventRegistrationForm';
 import HybridEventRegistrationForm from '@/components/HybridEventRegistrationForm';
@@ -697,6 +698,7 @@ export default function EventDetailPage() {
         onClose={() => setIsDonateFormOpen(false)}
         onPaymentSuccess={() => setIsDonateFormOpen(false)}
       />
+      <Footer />
     </div>
   );
 } 

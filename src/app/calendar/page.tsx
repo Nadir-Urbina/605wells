@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useState } from 'react';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import { client, eventQueries, type SanityEvent, type EventSession } from '@/lib/sanity';
 import { useRouter } from 'next/navigation';
 
@@ -183,6 +184,7 @@ export default function CalendarPage() {
           </div>
         </section>
       </div>
+      <Footer />
     </div>
   );
 }
